@@ -46,7 +46,7 @@ on the library file, which is cheaper and does not go through the import pipelin
   `taggedLanguage`, `detectedLanguage`, `confidence`) and never re-probes the audio with Whisper.
 - `mkvpropedit` from [MKVToolNix](https://mkvtoolnix.download/). The fork's image installs
   the `mkvtoolnix` package, **keeps only `mkvpropedit`** (`mkvmerge`, `mkvextract`,
-  `mkvinfo` are removed) and symlinks it to `/app/mkvpropedit`, where it is resolved the same
+  `mkvinfo` are removed) and symlinks it to `/app/bin/mkvpropedit`, where it is resolved the same
   way `ffmpeg` is (bundled binary next to Sonarr first, then `PATH`). On other installs put
   `mkvpropedit` on `PATH`.
 
@@ -154,7 +154,7 @@ Matroska file instead of being skipped. What happens, in order:
 1. **Preconditions.** `<stem>.mkv` must not already exist in the season folder, and the folder
    must have at least the source's size free (the temp file is a full copy of the streams).
    Either refusal records `failed` without starting ffmpeg.
-2. **One ffmpeg pass, stream copy only.** The bundled `ffmpeg` (`/app/ffmpeg` in the image, the
+2. **One ffmpeg pass, stream copy only.** The bundled `ffmpeg` (`/app/bin/ffmpeg` in the image, the
    same binary and resolution the verification clip extractor uses) writes
    `<stem>.krzw-remux.tmp.mkv` in the same directory:
    `-i <source> -map 0:<i> ... -c copy -metadata:s:a:N language=<ISO 639-2> ... -f matroska`.

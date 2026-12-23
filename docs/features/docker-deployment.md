@@ -27,7 +27,7 @@ file and keep the same env/volumes.
 
 | Tag | Points at | Use for |
 |---|---|---|
-| `4.0.19.2979-krzw.22` | a tagged release (immutable) | **production — pin to this** |
+| `4.0.20.3014-krzw.4` | a tagged release (immutable) | **production — pin to this** |
 | `latest` | tip of `personal/all-features-main` | bleeding edge |
 | `personal-all-features-main` | same branch (ref tag) | bleeding edge |
 | `sha-<short>` | a specific commit | debugging / rollback |
@@ -46,7 +46,7 @@ docker run -d --name sonarr \
   -v /path/to/config:/config \
   -v /path/to/tv:/tv \
   -v /path/to/downloads:/downloads \
-  ghcr.io/krz-w/sonarr:4.0.19.2979-krzw.22
+  ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4
 ```
 
 ### docker-compose
@@ -54,7 +54,7 @@ docker run -d --name sonarr \
 ```yaml
 services:
   sonarr:
-    image: ghcr.io/krz-w/sonarr:4.0.19.2979-krzw.22
+    image: ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4
     container_name: sonarr
     environment:
       - PUID=1000
@@ -73,12 +73,12 @@ services:
 ## Notes & gotchas
 
 - **ffprobe is bundled.** Recent Sonarr probes media with ffprobe (via `FFMpegCore`).
-  The image installs `ffmpeg` and symlinks ffprobe to `/app/ffprobe` so `FFMpegCore`
+  The image installs `ffmpeg` and symlinks ffprobe to `/app/bin/ffprobe` so `FFMpegCore`
   finds it locally; `jq` is included for LSIO-style script compatibility. Without this,
   imports fail with *"Cannot determinate if file is a sample"*.
 - **mkvpropedit is bundled** (for [Audio Track Retag](audio-track-retag.md)): the `mkvtoolnix`
   package is installed, only `/usr/bin/mkvpropedit` is kept (`mkvmerge`/`mkvextract`/`mkvinfo`
-  are removed) and it is symlinked to `/app/mkvpropedit`, resolved the same way `ffmpeg` is.
+  are removed) and it is symlinked to `/app/bin/mkvpropedit`, resolved the same way `ffmpeg` is.
 - **PUID/PGID can reuse existing IDs.** The entrypoint runs `groupadd -o` / `useradd -o`,
   so a `PGID=100` (a common Proxmox/LXC default that collides with Debian's `users`
   group) no longer crashes container start.

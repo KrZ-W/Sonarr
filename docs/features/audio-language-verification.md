@@ -53,7 +53,7 @@ whisper:
 ```
 
 `ffmpeg` is required next to `ffprobe` for the clip extraction. The fork's image installs
-it and symlinks both into `/app`; on other installs `ffmpeg` on `PATH` is enough.
+it and symlinks both into `/app/bin`; on other installs `ffmpeg` on `PATH` is enough.
 
 ## Configuration
 

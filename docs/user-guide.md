@@ -304,7 +304,7 @@ an IMDb id are covered.
 ```yaml
 services:
   sonarr:
-    image: ghcr.io/krz-w/sonarr:4.0.19.2979-krzw.22   # pin to a release
+    image: ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4   # pin to a release
     container_name: sonarr
     environment:
       - PUID=1000

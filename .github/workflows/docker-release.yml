@@ -49,6 +49,8 @@ jobs:
           image="${image,,}"                  # GHCR repository names must be lowercase
           echo "git_tag=${raw}" >> "$GITHUB_OUTPUT"
           echo "docker_tag=${docker_tag}" >> "$GITHUB_OUTPUT"
+          app_version="${docker_tag%%-krzw*}"   # upstream version the fork is based on, e.g. 7.1.2.11103
+          echo "app_version=${app_version}" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "image=${image}" >> "$GITHUB_OUTPUT"
           echo "Building ${image}:${docker_tag} from ${raw}"
@@ -70,6 +72,9 @@ jobs:
           push: true
           platforms: linux/amd64
           tags: ${{ steps.version.outputs.image }}:${{ steps.version.outputs.docker_tag }}
+          build-args: |
+            APP_VERSION=${{ steps.version.outputs.app_version }}
+            PACKAGE_VERSION=${{ steps.version.outputs.docker_tag }}
           labels: |
             org.opencontainers.image.version=${{ steps.version.outputs.git_tag }}
             org.opencontainers.image.revision=${{ steps.version.outputs.sha }}

@@ -89,6 +89,9 @@ docker image tag         :  <upstream-version>-krzw.<N>      e.g. 4.0.20.3014-kr
    on a `feature/rebase-<ver>` working branch, resolving merge-replay conflicts from the
    original merge commits), verify, then replace the aggregate. Topic branches are
    intertwined and are left on their original base; cherry-picks still apply.
+   Bump the `APP_VERSION` and `PACKAGE_VERSION` defaults in the `Dockerfile` to the new upstream
+   version: they stamp branch and local builds (release builds take both from the tag). Leaving
+   the source placeholder `10.0.0.*` would make the image a development build again.
 2. Re-confirm the new `<upstream-version>` with the `git describe` command above.
 3. Refresh the `## Source` commit hashes in `docs/features/*.md` — a rebase rewrites
    every fork commit, so the cited hashes go stale. Find the new ones with

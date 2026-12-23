@@ -11,7 +11,7 @@ fork; this document describes the Sonarr versions specifically.
 - **Upstream base:** Sonarr `4.0.20.3014`
 - **Primary branch:** `personal/all-features-main` (all features merged together)
 - **Container image:** `ghcr.io/krz-w/sonarr`
-- **Current fork version:** `v4.0.20.3014+krzw.3`
+- **Current fork version:** `v4.0.20.3014+krzw.4`
 
 > The stock upstream `README.md` is preserved below this fork section. Everything
 > KrZ-W-specific lives in [`docs/`](docs/) and [`CHANGELOG.md`](CHANGELOG.md).
@@ -63,21 +63,23 @@ The `+` is valid in git tags / GitHub releases / SemVer but **not** in container
 tags, so the Docker tag replaces `+` with `-`:
 
 ```
-git tag      v4.0.19.2979+krzw.22
-docker image ghcr.io/krz-w/sonarr:4.0.19.2979-krzw.22
+git tag      v4.0.20.3014+krzw.4
+docker image ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4
 ```
 
 See [docs/releasing.md](docs/releasing.md) for how to cut a release.
 
-> **In-app version:** the version Sonarr shows in *System → Status* comes from
-> upstream's build machinery and is **not** changed by this fork. Use the git/image
-> tag above as the source of truth for "which fork build am I running".
+> **In-app version:** *System → Status* shows the upstream version the fork is based on
+> (`4.0.20.3014`), stamped at image build time (`APP_VERSION` in the `Dockerfile`, set from the git
+> tag by the release workflow), and the fork build as the *package version*
+> (`4.0.20.3014-krzw.4`). Images older than `4.0.20.3014-krzw.4` reported `10.0.0.x` and ran as development
+> builds; see the changelog entry of that release.
 
 ## Pulling the image
 
 ```bash
 # Pinned to a release (recommended for stability)
-docker pull ghcr.io/krz-w/sonarr:4.0.19.2979-krzw.22
+docker pull ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4
 
 # Bleeding edge — tip of personal/all-features-main
 docker pull ghcr.io/krz-w/sonarr:latest

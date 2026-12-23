@@ -39,6 +39,20 @@ RUN printf '{"sdk":{"version":"6.0.405"}}\n' > global.json
 COPY src ./src
 COPY Logo ./Logo
 
+# Stamp the upstream version this fork is based on, the way upstream's own CI does (build.sh).
+# The source default is 10.0.0.*, and a major version of 10 or more makes Sonarr run as an
+# unofficial development build: container logs are not cleansed of secrets, HTTP redirects
+# are not followed by default, and error reporting is forced on. Release builds pass
+# APP_VERSION from the git tag; the default covers branch and local builds and is bumped
+# with every move to a newer upstream (docs/releasing.md).
+ARG APP_VERSION=4.0.20.3014
+RUN sed -i \
+        -e "s|<AssemblyVersion>[0-9.*]*</AssemblyVersion>|<AssemblyVersion>${APP_VERSION}</AssemblyVersion>|" \
+        -e "s|<AssemblyConfiguration>[^<]*</AssemblyConfiguration>|<AssemblyConfiguration>main</AssemblyConfiguration>|" \
+        src/Directory.Build.props \
+    && grep -q "<AssemblyVersion>${APP_VERSION}</AssemblyVersion>" src/Directory.Build.props \
+    && grep -q "<AssemblyConfiguration>main</AssemblyConfiguration>" src/Directory.Build.props
+
 RUN dotnet msbuild -restore src/Sonarr.sln \
         -p:Configuration=Release \
         -p:Platform=Posix \
@@ -64,7 +78,12 @@ ENV PUID=1000 \
     UMASK=002 \
     XDG_CONFIG_HOME=/config \
     DOTNET_RUNNING_IN_CONTAINER=true \
-    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false \
+    SONARR__LOG__ANALYTICSENABLED=false
+
+# SONARR__LOG__ANALYTICSENABLED=false: a fork build must not send analytics or error reports to
+# the upstream project's servers. It overrides config.xml; set it to true in the container
+# environment to hand control back to Settings > General > Analytics.
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -80,22 +99,28 @@ RUN apt-get update \
     && rm -f /usr/bin/mkvmerge /usr/bin/mkvextract /usr/bin/mkvinfo \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=backend /src/_output/net6.0/linux-x64/publish/ /app/
-COPY --from=backend /src/_output/Sonarr.Update/net6.0/linux-x64/publish/ /app/Sonarr.Update/
-COPY --from=frontend /src/_output/UI/ /app/UI/
+COPY --from=backend /src/_output/net6.0/linux-x64/publish/ /app/bin/
+COPY --from=backend /src/_output/Sonarr.Update/net6.0/linux-x64/publish/ /app/bin/Sonarr.Update/
+COPY --from=frontend /src/_output/UI/ /app/bin/UI/
 
-RUN rm -f /app/ServiceInstall.* /app/ServiceUninstall.* /app/Sonarr.Windows.*
+RUN rm -f /app/bin/ServiceInstall.* /app/bin/ServiceUninstall.* /app/bin/Sonarr.Windows.*
 
 # FFMpegCore (Sonarr's media-probe wrapper) looks for ffprobe next to the binary
-# before falling back to PATH. Symlink the apt-installed one into /app so behavior
+# before falling back to PATH. Symlink the apt-installed one into /app/bin so behavior
 # matches the upstream release distribution and lscr.io/linuxserver/sonarr's layout.
 # mkvpropedit (Audio Track Retag) is resolved the same way; only that mkvtoolnix binary is kept.
-RUN ln -sf /usr/bin/ffprobe /app/ffprobe \
-    && ln -sf /usr/bin/ffmpeg /app/ffmpeg \
-    && ln -sf /usr/bin/mkvpropedit /app/mkvpropedit
+RUN ln -sf /usr/bin/ffprobe /app/bin/ffprobe \
+    && ln -sf /usr/bin/ffmpeg /app/bin/ffmpeg \
+    && ln -sf /usr/bin/mkvpropedit /app/bin/mkvpropedit
+
+# package_info sits one level above the binaries (/app/bin), the only place it is read from. It tells Sonarr that updates come from the image
+# (the built-in updater would otherwise be able to install an upstream build over the fork) and
+# shows the fork version in System > Status.
+ARG PACKAGE_VERSION=4.0.20.3014-dev
+RUN printf 'PackageVersion=%s\nPackageAuthor=KrZ-W\nUpdateMethod=docker\nUpdateMethodMessage=Fork image: update by pulling a newer ghcr.io/krz-w/sonarr tag\nBranch=main\n' "${PACKAGE_VERSION}" > /app/package_info
 
 COPY docker/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh /app/Sonarr
+RUN chmod +x /entrypoint.sh /app/bin/Sonarr
 
 VOLUME ["/config"]
 EXPOSE 8989

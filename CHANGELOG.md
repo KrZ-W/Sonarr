@@ -10,13 +10,37 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [v4.0.20.3014+krzw.4] — based on Sonarr 4.0.20.3014
+
 ### Changed
 
+- **The image now reports the real version and runs as a production build.** Fork images used
+  to report `10.0.0.x`, the placeholder in upstream's source, and a major version of 10 or more
+  makes Sonarr treat itself as an unofficial development build. The build now stamps the
+  upstream version the fork is based on (`4.0.20.3014`), as upstream's own CI does. What changes:
+  - **HTTP redirects are followed by default**, so requests no longer fail with *Server
+    requested a redirect ... while in developer mode*;
+  - error reporting and analytics are no longer forced on (see the next point).
+- **Analytics and error reporting to the upstream project are off in the image**
+  (`SONARR__LOG__ANALYTICSENABLED=false`): a fork build should not report its errors to
+  upstream. The variable overrides `config.xml`; set it to `true` in the container
+  environment to hand control back to *Settings → General → Analytics*.
+- **Updates are declared as managed by the image.** A `package_info` file makes
+  *System → Status* show the fork version (`4.0.20.3014-krzw.4`, package author `KrZ-W`) and
+  *System → Updates* point at the image instead of offering the built-in updater, which
+  could otherwise have installed an upstream build over the fork.
+- **Image layout:** the binaries live in `/app/bin` instead of `/app` (the only layout in
+  which `package_info` is read). Volumes, ports and environment are unchanged; only something
+  that calls `/app/Sonarr` or `/app/ffprobe` directly needs the new path.
 - Image: the frontend build stage moves from `node:20.11.1` to `node:20.19.5` ahead of the next
   upstream rebase (current upstream lockfiles require node 20.19+; the Prowlarr fork's
   2.7.0 rebase failed on the old pin).
 - CI: `docker-image.yml` builds only `personal/**`; topic-branch pushes no longer publish
   `:<branch>` / `sha-` images (use *Run workflow* on a branch when one is needed).
+
+Container image: `ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.4`.
 
 ## [v4.0.20.3014+krzw.3] — based on Sonarr 4.0.20.3014
 
@@ -730,7 +754,8 @@ First documented fork release. Bundles every feature currently merged into
 - **`groupadd`/`useradd` use `-o`** so PUID/PGID can reuse an existing GID/UID;
   fixes container start failure when `PGID=100` collides with Debian's `users` group.
 
-[Unreleased]: https://github.com/KrZ-W/Sonarr/compare/v4.0.20.3014+krzw.3...HEAD
+[Unreleased]: https://github.com/KrZ-W/Sonarr/compare/v4.0.20.3014+krzw.4...HEAD
+[v4.0.20.3014+krzw.4]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.4
 [v4.0.20.3014+krzw.3]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.3
 [v4.0.20.3014+krzw.2]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.2
 [v4.0.20.3014+krzw.1]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.1
