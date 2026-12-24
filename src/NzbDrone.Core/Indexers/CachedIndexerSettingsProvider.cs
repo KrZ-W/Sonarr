@@ -53,6 +53,12 @@ public class CachedIndexerSettingsProvider : ICachedIndexerSettingsProvider, IHa
             FailDownloads = indexerSettings.FailDownloads.Select(f => (FailDownloads)f).ToHashSet()
         };
 
+        // krzw(indexer-missing-only)
+        if (indexer.Settings is IMissingItemsOnlyIndexerSettings missingItemsOnlySettings)
+        {
+            settings.MissingItemsOnly = missingItemsOnlySettings.MissingItemsOnly;
+        }
+
         if (indexer.Settings is ITorrentIndexerSettings torrentIndexerSettings)
         {
             settings.SeedCriteriaSettings = torrentIndexerSettings.SeedCriteria;
@@ -76,4 +82,5 @@ public class CachedIndexerSettings
 {
     public HashSet<FailDownloads> FailDownloads { get; set; }
     public SeedCriteriaSettings SeedCriteriaSettings { get; set; }
+    public bool MissingItemsOnly { get; set; }  // krzw(indexer-missing-only)
 }

@@ -10,7 +10,14 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **Missing Items Only indexers.** A per-indexer option (Newznab and Torznab, advanced, off by
+  default) that keeps the indexer for filling gaps and rejects its releases when they would
+  only replace existing files, in RSS and automatic searches alike; Interactive Search shows
+  the rejection and still allows a manual grab. Stored as an indexer settings field, so it
+  survives Prowlarr's application sync and needs no migration. See
+  [docs/features/indexer-missing-only.md](docs/features/indexer-missing-only.md).
 
 ## [v4.0.20.3014+krzw.4] — based on Sonarr 4.0.20.3014
 
