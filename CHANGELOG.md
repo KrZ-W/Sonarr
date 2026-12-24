@@ -10,6 +10,10 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [v4.0.20.3014+krzw.5] — based on Sonarr 4.0.20.3014
+
 ### Added
 
 - **Missing Items Only indexers.** A per-indexer option (Newznab and Torznab, advanced, off by
@@ -18,6 +22,8 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
   the rejection and still allows a manual grab. Stored as an indexer settings field, so it
   survives Prowlarr's application sync and needs no migration. See
   [docs/features/indexer-missing-only.md](docs/features/indexer-missing-only.md).
+
+Container image: `ghcr.io/krz-w/sonarr:4.0.20.3014-krzw.5`.
 
 ## [v4.0.20.3014+krzw.4] — based on Sonarr 4.0.20.3014
 
@@ -761,7 +767,8 @@ First documented fork release. Bundles every feature currently merged into
 - **`groupadd`/`useradd` use `-o`** so PUID/PGID can reuse an existing GID/UID;
   fixes container start failure when `PGID=100` collides with Debian's `users` group.
 
-[Unreleased]: https://github.com/KrZ-W/Sonarr/compare/v4.0.20.3014+krzw.4...HEAD
+[Unreleased]: https://github.com/KrZ-W/Sonarr/compare/v4.0.20.3014+krzw.5...HEAD
+[v4.0.20.3014+krzw.5]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.5
 [v4.0.20.3014+krzw.4]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.4
 [v4.0.20.3014+krzw.3]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.3
 [v4.0.20.3014+krzw.2]: https://github.com/KrZ-W/Sonarr/releases/tag/v4.0.20.3014%2Bkrzw.2
