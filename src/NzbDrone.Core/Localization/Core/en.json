@@ -1049,6 +1049,8 @@
   "IndexerSettingsFailDownloads": "Fail Downloads",
   "IndexerSettingsFailDownloadsHelpText": "While processing completed downloads {appName} will treat these selected filetypes as failed downloads.",
   "IndexerSettingsMinimumSeeders": "Minimum Seeders",
+  "IndexerSettingsMissingItemsOnly": "Missing Items Only",
+  "IndexerSettingsMissingItemsOnlyHelpText": "Only grab from this indexer when at least one episode in the release has no file yet. Releases whose episodes all have a file are rejected, so this indexer is never used purely for upgrades. Interactive Search still lets you grab them by hand",
   "IndexerSettingsMinimumSeedersHelpText": "Minimum number of seeders required.",
   "IndexerSettingsMultiLanguageRelease": "Multi Languages",
   "IndexerSettingsMultiLanguageReleaseHelpText": "What languages are normally in a multi release on this indexer?",

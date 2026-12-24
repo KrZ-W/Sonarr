@@ -74,5 +74,6 @@ public enum DownloadRejectionReason
     DiskCustomFormatScore,
     DiskCustomFormatScoreIncrement,
     DiskUpgradesNotAllowed,
-    DiskNotUpgrade  // krzw(season-pack)
+    DiskNotUpgrade,  // krzw(season-pack)
+    IndexerMissingItemsOnly  // krzw(indexer-missing-only)
 }
